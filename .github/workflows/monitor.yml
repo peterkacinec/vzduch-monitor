@@ -1,8 +1,9 @@
 name: Slovnaft Air Monitor
 
 on:
-  schedule:
-    - cron: '*/30 * * * *'
+  # Run manually only. GitHub's schedule cron proved unreliable for this repo
+  # (a */30 job actually fired ~2.5x/day). Frequent runs are handled by a local
+  # systemd timer on the always-on host (vzduch-monitor.timer, every 30 min).
   workflow_dispatch:
 
 jobs:
